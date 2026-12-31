@@ -67,19 +67,31 @@ const sections = [...navLinks]
     .filter(Boolean);
 
 if (sections.length > 0) {
+    // Keep the set of sections inside the band, so that the mark also comes
+    // off again when the band holds none of them. Marking on the way in only
+    // left the last section highlighted while you looked at the hero.
+    const inBand = new Set();
+
+    function markCurrent() {
+        const current = sections.find((section) => inBand.has(section));
+        navLinks.forEach((link) => {
+            if (current && link.getAttribute("href") === "#" + current.id) {
+                link.setAttribute("aria-current", "true");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    }
+
     const spyObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
-                navLinks.forEach((link) => {
-                    const isCurrent = link.getAttribute("href") === "#" + entry.target.id;
-                    if (isCurrent) {
-                        link.setAttribute("aria-current", "true");
-                    } else {
-                        link.removeAttribute("aria-current");
-                    }
-                });
+                inBand.add(entry.target);
+            } else {
+                inBand.delete(entry.target);
             }
         });
+        markCurrent();
     }, {
         rootMargin: "-40% 0px -55% 0px"
     });
@@ -88,23 +100,28 @@ if (sections.length > 0) {
 }
 
 // ===== Back-to-top button =====
+// Every block here checks for its element first. One missing id used to
+// throw and take the rest of the file down with it, including the year.
 const backToTopBtn = document.getElementById("backToTop");
 
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 400) {
-        backToTopBtn.classList.add("show");
-    } else {
-        backToTopBtn.classList.remove("show");
-    }
-}, { passive: true });
+if (backToTopBtn) {
+    window.addEventListener("scroll", () => {
+        backToTopBtn.classList.toggle("show", window.scrollY > 400);
+    }, { passive: true });
 
-backToTopBtn.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion ? "auto" : "smooth"
+    backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
     });
-});
+}
 
 // ===== Footer year =====
+// The HTML carries the year of the last rebuild, so the footer reads
+// correctly without JavaScript; this keeps it current when JS runs.
 const yearSpan = document.getElementById("year");
-yearSpan.textContent = new Date().getFullYear();
+
+if (yearSpan) {
+    yearSpan.textContent = new Date().getFullYear();
+}

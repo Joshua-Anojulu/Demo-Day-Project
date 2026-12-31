@@ -214,6 +214,14 @@ class PageTest(unittest.TestCase):
         self.assertIn(".reveal", block)
         self.assertIn("opacity: 1", block)
 
+    def test_the_page_prints(self):
+        # Same trap as the one above: .reveal is transparent until something
+        # turns it on, and a printer never runs the script.
+        block = re.search(r"@media print\s*\{(.*)\n\}", self.css, re.S)
+        self.assertIsNotNone(block, "no print styles")
+        self.assertIn(".reveal", block.group(1))
+        self.assertIn("opacity: 1", block.group(1))
+
     def test_the_year_in_the_footer_is_in_the_html_too(self):
         year = next(n for n in self.page.all("span") if n.attrs.get("id") == "year")
         self.assertRegex(year.text(), r"^\d{4}$", "footer year is empty without JS")

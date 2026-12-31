@@ -693,3 +693,65 @@ h2 {
         transform: none;
     }
 }
+
+/* ===== Print: ink on paper =====
+   Three of the four sections are transparent until the script reveals
+   them, so without this the printout was mostly blank paper. Flipping
+   the tokens turns the whole page over at once. */
+@media print {
+    :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --bg-raised: #ffffff;
+        --surface: #ffffff;
+        --chalk: #000000;
+        --chalk-dim: #333333;
+        --line: #bbbbbb;
+        --line-strong: #888888;
+        --text-muted: #222222;
+        --text-faint: #555555;
+        --gold: #6B4E00;
+        --gold-soft: transparent;
+    }
+
+    .reveal,
+    .reveal .player-card {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero {
+        background: none;
+        min-height: auto;
+        padding: 40px 0;
+    }
+
+    .ticker-track {
+        animation: none;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .ticker-list[aria-hidden="true"],
+    .pitch-lines,
+    .kit-number,
+    .kickoff,
+    .skip-link,
+    #backToTop {
+        display: none;
+    }
+
+    .site-nav {
+        position: static;
+        backdrop-filter: none;
+    }
+
+    .ball-rotor {
+        animation: none;
+    }
+
+    .player-card,
+    .facts-grid {
+        break-inside: avoid;
+    }
+}
