@@ -62,9 +62,11 @@
         </section>
 
         <!-- ===== Match ticker ===== -->
-        <div class="ticker" aria-label="Quick stats ticker">
+        <div class="ticker">
             <div class="ticker-track">
-                <ul class="ticker-list">
+                <!-- The label sits on the list: a plain div with aria-label
+                     and no role is ignored by most screen readers. -->
+                <ul class="ticker-list" aria-label="Quick stats">
                     <li>973 career goals</li>
                     <li>8&times; Ballon d'Or</li>
                     <li>Codified 1863</li>
