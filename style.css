@@ -28,7 +28,7 @@
     --font-mono: 'Spline Sans Mono', 'SFMono-Regular', monospace;
 
     /* layout */
-    --space-section: clamp(72px, 10vw, 120px);
+    --space-section: clamp(56px, 7.5vw, 96px);
     --max-width: 1040px;
     --radius: 14px;
     --nav-height: 64px;
@@ -108,6 +108,29 @@ a {
     margin-bottom: 18px;
 }
 
+/* Every section opens with its name on a chalk line, the way the pitch
+   markings run across the hero. It gives each block an edge to start
+   from, so the space between sections reads as a gap and not as a hole. */
+.about .eyebrow,
+.section-head .eyebrow,
+.facts-content .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.about .eyebrow::before,
+.about .eyebrow::after,
+.section-head .eyebrow::before,
+.section-head .eyebrow::after,
+.facts-content .eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--line);
+}
+
 .body-text {
     color: var(--text-muted);
     font-size: 16px;
@@ -121,6 +144,7 @@ h2 {
     line-height: 1.05;
     text-transform: uppercase;
     color: var(--chalk);
+    text-wrap: balance;
 }
 
 /* ===== Navigation ===== */
@@ -178,13 +202,13 @@ h2 {
 /* ===== Hero: the pitch under floodlights ===== */
 .hero {
     position: relative;
-    min-height: clamp(540px, calc(94vh - var(--nav-height)), 880px);
+    min-height: clamp(480px, calc(88vh - var(--nav-height)), 820px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 96px 24px 110px;
+    padding: 72px 24px 96px;
     overflow: hidden;
     background:
         radial-gradient(900px 460px at 50% -10%, var(--gold-soft), transparent 62%),
@@ -299,19 +323,30 @@ h2 {
 }
 
 /* ===== About ===== */
+/* the label rule runs the full width of the page's column, the words
+   stay narrow enough to read */
 .about {
-    max-width: 680px;
+    max-width: var(--max-width);
     margin: 0 auto;
     padding: var(--space-section) 24px;
     text-align: center;
 }
 
+.about h2,
+.about .body-text,
+.about .pull-quote {
+    max-width: 660px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .about h2 {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
 .about .body-text {
     font-size: 17px;
+    line-height: 1.75;
 }
 
 .pull-quote {
@@ -333,7 +368,7 @@ h2 {
 
 .section-head {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 34px;
 }
 
 .card-grid {
@@ -440,6 +475,12 @@ h2 {
 }
 
 /* ===== Facts ===== */
+/* the footer draws the line underneath, so the band only needs the top one */
+.facts-band {
+    background-color: var(--bg-raised);
+    border-top: 1px solid var(--line);
+}
+
 .facts {
     max-width: var(--max-width);
     margin: 0 auto;
@@ -448,8 +489,8 @@ h2 {
 
 .facts-grid {
     display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: clamp(32px, 6vw, 72px);
+    grid-template-columns: minmax(0, 300px) 1fr;
+    gap: clamp(28px, 5vw, 60px);
     align-items: center;
 }
 
@@ -459,7 +500,7 @@ h2 {
 
 .ball {
     width: 100%;
-    max-width: 220px;
+    max-width: 240px;
     margin: 0 auto;
 }
 
@@ -485,12 +526,14 @@ h2 {
     to { transform: rotate(360deg); }
 }
 
+/* one line at every width: broken in two it split mid-item */
 .ball-caption {
-    margin-top: 16px;
+    margin-top: 18px;
     font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.2em;
+    font-size: clamp(9px, 2.4vw, 10.5px);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+    white-space: nowrap;
     color: var(--text-faint);
 }
 
@@ -534,6 +577,14 @@ h2 {
     padding: 44px 24px;
     color: var(--text-faint);
     font-size: 14px;
+}
+
+.ft-note {
+    max-width: 44ch;
+    margin: 0 auto 12px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 .ft-badge {
@@ -644,12 +695,29 @@ h2 {
     }
 
     .hero {
-        padding: 72px 20px 96px;
+        /* a phone screen is tall and narrow, so the hero was mostly empty:
+           less height, and a title that fills the width it is given */
+        min-height: clamp(400px, calc(74vh - var(--nav-height)), 620px);
+        padding: 48px 20px 80px;
+    }
+
+    .hero-title {
+        font-size: clamp(4.5rem, 26vw, 7rem);
+    }
+
+    .hero-sub {
+        margin-top: 20px;
     }
 
     .kit-number {
         font-size: 140px;
         top: -28px;
+    }
+
+    .about .eyebrow,
+    .section-head .eyebrow,
+    .facts-content .eyebrow {
+        gap: 12px;
     }
 }
 

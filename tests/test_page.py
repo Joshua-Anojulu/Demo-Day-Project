@@ -122,7 +122,7 @@ class PageTest(unittest.TestCase):
         for tag, attr in (("link", "href"), ("script", "src"), ("img", "src")):
             for node in self.page.all(tag):
                 url = node.attrs.get(attr, "")
-                if not url or url.startswith(("http", "//")):
+                if not url or url.startswith(("http", "//", "data:")):
                     continue
                 self.assertTrue(
                     (ROOT / url).exists(), f"{tag} {attr}={url} is missing"
