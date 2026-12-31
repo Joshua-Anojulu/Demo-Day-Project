@@ -150,6 +150,23 @@ class PageTest(unittest.TestCase):
             suffix = node.attrs.get("data-suffix", "")
             self.assertEqual(node.text(), f"{target}{suffix}")
 
+    def test_every_player_number_says_when_it_was_checked(self):
+        # Both players are alive and still playing, so a bare number on the
+        # page turns into a wrong number without anyone touching the file.
+        months = (
+            "January|February|March|April|May|June|July|"
+            "August|September|October|November|December"
+        )
+        stats = [
+            n for n in self.page.with_class("stat")
+            if any("data-count" in c.attrs for c in n.walk())
+        ]
+        self.assertTrue(stats, "no stat blocks found")
+        for stat in stats:
+            note = [n for n in stat.walk() if "stat-note" in n.classes]
+            self.assertTrue(note, "a player number has no date next to it")
+            self.assertRegex(note[0].text(), rf"(?:{months})\s+\d{{4}}")
+
     def test_the_goal_count_is_the_same_in_every_place(self):
         # It appears in the card, in the ticker twice and in the facts list.
         card = next(

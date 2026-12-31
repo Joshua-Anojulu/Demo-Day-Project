@@ -62,12 +62,16 @@
         </section>
 
         <!-- ===== Match ticker ===== -->
+        <!-- Ronaldo's goal count is typed in by hand and it appears in four
+             places: both ticker lists, his card, and the facts list. They all
+             have to say the same thing, and the card says when I last checked.
+             tests/test_page.py fails if they drift apart. -->
         <div class="ticker">
             <div class="ticker-track">
                 <!-- The label sits on the list: a plain div with aria-label
                      and no role is ignored by most screen readers. -->
                 <ul class="ticker-list" aria-label="Quick stats">
-                    <li>992 career goals</li>
+                    <li>973 career goals</li>
                     <li>8&times; Ballon d'Or</li>
                     <li>Codified 1863</li>
                     <li>5 World Cups for Brazil</li>
@@ -75,7 +79,7 @@
                     <li>32 panels, 1 ball</li>
                 </ul>
                 <ul class="ticker-list" aria-hidden="true">
-                    <li>992 career goals</li>
+                    <li>973 career goals</li>
                     <li>8&times; Ballon d'Or</li>
                     <li>Codified 1863</li>
                     <li>5 World Cups for Brazil</li>
@@ -106,8 +110,9 @@
                     <h3>Cristiano Ronaldo</h3>
                     <p class="body-text">Widely regarded as one of the greatest of all time, known for his incredible physique, speed, and dribbling. He has won the UEFA European Championship and been awarded five Ballon d'Or titles.</p>
                     <div class="stat">
-                        <span class="stat-number" data-count="992">992</span>
+                        <span class="stat-number" data-count="973">973</span>
                         <span class="stat-label">career goals</span>
+                        <span class="stat-note">Last checked May 2026</span>
                     </div>
                 </article>
                 <article class="player-card">
@@ -118,6 +123,7 @@
                     <div class="stat">
                         <span class="stat-number" data-count="8" data-suffix="&times;">8&times;</span>
                         <span class="stat-label">Ballon d'Or</span>
+                        <span class="stat-note">Last checked May 2026</span>
                     </div>
                 </article>
             </div>
@@ -168,7 +174,7 @@
                     <ul class="fact-list">
                         <li>The earliest form of modern soccer was created in 1863 in England.</li>
                         <li>A soccer ball looks like a sphere, but is actually a truncated icosahedron.</li>
-                        <li>Cristiano Ronaldo had scored 992 goals in 1,351 professional games by the end of 2026.</li>
+                        <li>Cristiano Ronaldo had scored 973 goals in 1,320 professional games by May 2026.</li>
                         <li>Brazil holds the most World Cup titles, with five tournament wins.</li>
                     </ul>
                 </div>
