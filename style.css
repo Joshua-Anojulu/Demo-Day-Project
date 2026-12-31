@@ -809,9 +809,12 @@ h2 {
         display: none;
     }
 
+    /* the nav's tint is a literal colour, not a token, so it needs saying */
     .site-nav {
         position: static;
+        background: none;
         backdrop-filter: none;
+        -webkit-backdrop-filter: none;
     }
 
     .ball-rotor {
