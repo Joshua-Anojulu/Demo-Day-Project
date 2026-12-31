@@ -592,12 +592,15 @@ h2 {
     font-size: 20px;
     cursor: pointer;
     opacity: 0;
+    /* hidden, not just transparent: otherwise the keyboard still lands on it */
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.2s ease, border-color 0.2s ease;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 #backToTop.show {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
 }
 
