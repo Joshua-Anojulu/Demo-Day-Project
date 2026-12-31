@@ -90,4 +90,4 @@ This is what I uploaded on 15 August 2024, at the end of the All Star Code Summe
 
 ![The 2024 version: a white page with three links across the top, the word Soccer in plain Arial, a narrow column of centred text, and a bright yellow block starting underneath it.](docs/2024.png)
 
-Below the nav every block was a `div` wrapping a paragraph, the layout was percentage margins and padding, and the part about Ronaldo and Messi was a single 197 word paragraph. The rebuild in 2026 kept the subject and the personal part and replaced the rest: semantic landmarks, a set of design tokens, a Grid layout, and the first JavaScript I had written for a page of my own.
+Below the nav every block was a `div` wrapping a paragraph, the layout was percentage margins and padding, and the part about Ronaldo and Messi was a single 197 word paragraph. The rebuild in 2026 kept the subject and the personal part and replaced the rest: semantic landmarks, a set of design tokens, a Grid layout, and the JavaScript the page still runs.
