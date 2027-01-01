@@ -18,17 +18,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <noscript>
-        <!-- The reveal sections start at opacity 0 and are shown by script.js.
-             Without JavaScript nothing would ever show them, so show them here. -->
-        <style>
-            .reveal,
-            .reveal .player-card {
-                opacity: 1;
-                transform: none;
-            }
-        </style>
-    </noscript>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -91,7 +80,7 @@
                     <li>Codified 1863</li>
                     <li>5 World Cups for Brazil</li>
                     <li>90 minutes</li>
-                    <li>32 panels, 1 ball</li>
+                    <li>32 panels, 1 classic ball</li>
                 </ul>
                 <ul class="ticker-list" aria-hidden="true">
                     <li>973 career goals</li>
@@ -99,7 +88,7 @@
                     <li>Codified 1863</li>
                     <li>5 World Cups for Brazil</li>
                     <li>90 minutes</li>
-                    <li>32 panels, 1 ball</li>
+                    <li>32 panels, 1 classic ball</li>
                 </ul>
             </div>
         </div>
@@ -151,35 +140,17 @@
             <section class="facts reveal" id="facts">
                 <div class="facts-grid">
                     <figure class="ball-figure">
-                        <svg class="ball" viewBox="0 0 220 220" role="img" aria-label="Wireframe drawing of a soccer ball, a truncated icosahedron">
+                        <svg class="ball" viewBox="0 0 220 220" role="img" aria-label="Line drawing of the classic soccer ball: a gold pentagon in the middle with five hexagons around it">
+                            <!-- The front half of a truncated icosahedron, seen straight onto one
+                                 pentagon: 6 of its 12 pentagons and 10 of its 20 hexagons. The
+                                 corners are computed. tests/test_page.py computes them once more
+                                 and compares every line. -->
                             <g class="ball-rotor">
-                                <g transform="translate(110,110)" fill="none" stroke-linejoin="round">
+                                <g transform="translate(110,110)" fill="none" stroke-linejoin="round" stroke-linecap="round">
                                     <circle r="98" class="ball-line" />
-                                    <!-- rim pentagon -->
-                                    <polygon class="ball-line" points="-55.8,-76.9 55.8,-76.9 90.3,29.4 0,95 -90.3,29.4" />
-                                    <!-- spokes from inner pentagon to joints -->
-                                    <g class="ball-line">
-                                        <line x1="0" y1="-32" x2="0" y2="-64" />
-                                        <line x1="30.4" y1="-9.9" x2="60.9" y2="-19.8" />
-                                        <line x1="18.8" y1="25.9" x2="37.6" y2="51.8" />
-                                        <line x1="-18.8" y1="25.9" x2="-37.6" y2="51.8" />
-                                        <line x1="-30.4" y1="-9.9" x2="-60.9" y2="-19.8" />
-                                    </g>
-                                    <!-- joints out to rim pentagon corners -->
-                                    <g class="ball-line">
-                                        <line x1="0" y1="-64" x2="-55.8" y2="-76.9" />
-                                        <line x1="0" y1="-64" x2="55.8" y2="-76.9" />
-                                        <line x1="60.9" y1="-19.8" x2="55.8" y2="-76.9" />
-                                        <line x1="60.9" y1="-19.8" x2="90.3" y2="29.4" />
-                                        <line x1="37.6" y1="51.8" x2="90.3" y2="29.4" />
-                                        <line x1="37.6" y1="51.8" x2="0" y2="95" />
-                                        <line x1="-37.6" y1="51.8" x2="0" y2="95" />
-                                        <line x1="-37.6" y1="51.8" x2="-90.3" y2="29.4" />
-                                        <line x1="-60.9" y1="-19.8" x2="-90.3" y2="29.4" />
-                                        <line x1="-60.9" y1="-19.8" x2="-55.8" y2="-76.9" />
-                                    </g>
-                                    <!-- center pentagon -->
-                                    <polygon class="ball-pentagon" points="0,-32 30.4,-9.9 18.8,25.9 -18.8,25.9 -30.4,-9.9" />
+                                    <path class="ball-patch" d="M-19.8,-94.5 -32,-77.7 0,-67.3 32,-77.7 19.8,-94.5Z M-96,-10.4 -83.8,6.4 -64,-20.8 -64,-54.4 -83.8,-48Z M71.5,64.8 71.5,44 39.5,54.4 19.8,81.6 39.5,88.1Z M-39.5,88.1 -19.8,81.6 -39.5,54.4 -71.5,44 -71.5,64.8Z M83.8,-48 64,-54.4 64,-20.8 83.8,6.4 96,-10.4Z" />
+                                    <path class="ball-line ball-edges" d="M-19.8,-94.5 -39.5,-88.1 -71.5,-64.8 -83.8,-48 -96,-10.4 -96,10.4 -83.8,48 -71.5,64.8 -71.5,44 -83.8,6.4 -96,-10.4 M19.8,-94.5 -19.8,-94.5 -32,-77.7 -64,-54.4 -83.8,-48 M-32,-77.7 0,-67.3 0,-33.6 -32,-10.4 -64,-20.8 -83.8,6.4 M32,-77.7 0,-67.3 M-64,-54.4 -64,-20.8 M64,-54.4 32,-77.7 19.8,-94.5 39.5,-88.1 71.5,-64.8 83.8,-48 64,-54.4 64,-20.8 32,-10.4 0,-33.6 M83.8,-48 96,-10.4 83.8,6.4 64,-20.8 M-32,-10.4 -19.8,27.2 -39.5,54.4 -71.5,44 M32,-10.4 19.8,27.2 -19.8,27.2 M96,-10.4 96,10.4 83.8,48 71.5,64.8 39.5,88.1 19.8,81.6 -19.8,81.6 -39.5,54.4 M83.8,6.4 71.5,44 39.5,54.4 19.8,27.2 M71.5,44 71.5,64.8 M39.5,54.4 19.8,81.6 M-71.5,64.8 -39.5,88.1 -19.8,81.6 M-39.5,88.1 -19.8,94.5 19.8,94.5 39.5,88.1" />
+                                    <polygon class="ball-pentagon" points="19.8,27.2 32,-10.4 0,-33.6 -32,-10.4 -19.8,27.2" />
                                 </g>
                             </g>
                         </svg>
@@ -190,8 +161,8 @@
                         <p class="eyebrow">Fun Facts</p>
                         <h2>Did you know?</h2>
                         <ul class="fact-list">
-                            <li>The earliest form of modern soccer was created in 1863 in England.</li>
-                            <li>A soccer ball looks like a sphere, but is actually a truncated icosahedron.</li>
+                            <li>The laws of modern soccer were written down in England in 1863, by the new Football Association.</li>
+                            <li>The classic 32-panel ball is a truncated icosahedron, pumped up until it looks round. The 2026 World Cup ball had only 4 panels.</li>
                             <li>Cristiano Ronaldo had scored 973 goals in 1,320 professional games by May 2026.</li>
                             <li>Brazil holds the most World Cup titles, with five tournament wins.</li>
                         </ul>

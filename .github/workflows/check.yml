@@ -11,10 +11,17 @@ permissions:
 jobs:
   page:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check the page
-        run: python3 -m unittest discover -s tests -v
+      # The browser tests skip themselves on a computer without a browser. Here CI=true is
+      # set, and then a missing browser fails the run instead.
+      - name: Check the page, in the Chrome that GitHub's machines come with
+        env:
+          BROWSER_CHANNEL: chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet playwright==1.66.1
+          "$RUNNER_TEMP/venv/bin/python" -m unittest discover -s tests -v

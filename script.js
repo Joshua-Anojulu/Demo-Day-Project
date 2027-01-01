@@ -2,11 +2,12 @@
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ===== Scroll-reveal =====
+// The page hides nothing by itself. The sections turn transparent here, once
+// something watches them that can show them again. So when JavaScript is off,
+// or this file doesn't arrive, or breaks, everything is simply there.
 const revealElements = document.querySelectorAll(".reveal");
 
-if (prefersReducedMotion) {
-    revealElements.forEach((el) => el.classList.add("visible"));
-} else {
+if (!prefersReducedMotion) {
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -19,6 +20,7 @@ if (prefersReducedMotion) {
     });
 
     revealElements.forEach((el) => revealObserver.observe(el));
+    document.documentElement.classList.add("reveals");
 }
 
 // ===== Animated stat counters =====
@@ -100,8 +102,8 @@ if (sections.length > 0) {
 }
 
 // ===== Back-to-top button =====
-// Every block here checks for its element first. One missing id used to
-// throw and take the rest of the file down with it, including the year.
+// A block that reaches for one element checks for it first. One missing id
+// used to throw and take the rest of the file down with it, including the year.
 const backToTopBtn = document.getElementById("backToTop");
 
 if (backToTopBtn) {

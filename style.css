@@ -510,6 +510,11 @@ h2 {
     opacity: 0.8;
 }
 
+/* the other five pentagons in view: dark on a real ball, a faint tint here */
+.ball-patch {
+    fill: rgba(237, 243, 236, 0.1);
+}
+
 .ball-pentagon {
     stroke: var(--gold);
     stroke-width: 1.6;
@@ -610,32 +615,36 @@ h2 {
     color: var(--gold);
 }
 
-/* ===== Scroll-reveal animation ===== */
-.reveal {
-    opacity: 0;
-    transform: translateY(26px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-}
+/* ===== Scroll-reveal animation =====
+   script.js puts "reveals" on <html> once it can show these again. Without it
+   nothing is hidden, and on paper or with reduced motion nothing ever is. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    .reveals .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+    }
 
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
+    .reveals .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+    }
 
-/* stagger the player cards: the parent section handles the slide,
-   the children fade in turn, so the hover lift stays instant */
-.reveal .player-card {
-    opacity: 0;
-    transition: opacity 0.6s ease,
-                border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
+    /* stagger the player cards: the parent section handles the slide,
+       the children fade in turn, so the hover lift stays instant */
+    .reveals .reveal .player-card {
+        opacity: 0;
+    }
 
-.reveal.visible .player-card {
-    opacity: 1;
-}
+    .reveals .reveal.visible .player-card {
+        opacity: 1;
+        transition: opacity 0.6s ease,
+                    border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
 
-.reveal.visible .player-card:nth-child(2) {
-    transition-delay: 0.14s, 0s, 0s, 0s;
+    .reveals .reveal.visible .player-card:nth-child(2) {
+        transition-delay: 0.14s, 0s, 0s, 0s;
+    }
 }
 
 /* ===== Back-to-top button ===== */
@@ -727,13 +736,6 @@ h2 {
         scroll-behavior: auto;
     }
 
-    .reveal,
-    .reveal .player-card {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
     .ticker-track {
         animation: none;
         flex-wrap: wrap;
@@ -743,6 +745,7 @@ h2 {
 
     .ticker-list {
         flex-wrap: wrap;
+        flex-shrink: 1;   /* or the list stays one long row, cut off at both ends */
         justify-content: center;
     }
 
@@ -763,9 +766,7 @@ h2 {
 }
 
 /* ===== Print: ink on paper =====
-   Three of the four sections are transparent until the script reveals
-   them, so without this the printout was mostly blank paper. Flipping
-   the tokens turns the whole page over at once. */
+   Flipping the tokens turns the whole page over at once. */
 @media print {
     :root {
         color-scheme: light;
@@ -782,12 +783,6 @@ h2 {
         --gold-soft: transparent;
     }
 
-    .reveal,
-    .reveal .player-card {
-        opacity: 1;
-        transform: none;
-    }
-
     .hero {
         background: none;
         min-height: auto;
@@ -798,6 +793,11 @@ h2 {
         animation: none;
         flex-wrap: wrap;
         width: 100%;
+    }
+
+    .ticker-list {
+        flex-wrap: wrap;
+        flex-shrink: 1;
     }
 
     .ticker-list[aria-hidden="true"],
