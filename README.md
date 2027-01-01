@@ -1,12 +1,12 @@
 # Soccer
 
-A one page website about soccer: why the game matters to me, two of its most famous players, and a few facts about it. It opens in any browser and there is nothing to install.
+A one page website about soccer: why the game matters to me, Cristiano Ronaldo and Lionel Messi, and a few facts about it. There is nothing to install.
 
 ![The top of the page: a dark green pitch with faint chalk markings, a penalty area along the top edge and the centre circle behind the word SOCCER in tall condensed capitals, with a strip of stats along the bottom reading 973 career goals, 8 times Ballon d'Or, codified 1863, 5 World Cups for Brazil.](docs/screenshot.png)
 
 Try it at **[joshua-anojulu.github.io/Demo-Day-Project](https://joshua-anojulu.github.io/Demo-Day-Project/)**, or clone this repo and open `index.html`.
 
-This is the oldest thing I have built. I wrote the first version in August 2024 at the All Star Code Summer Intensive, a few weeks after my first line of code, and rebuilt it from scratch over May and June 2026. Both versions are in the history here, and the 2024 one is at the bottom of this page.
+This is the oldest thing I have built. I wrote the first version in August 2024 at the All Star Code Summer Intensive, a summer program for learning to code, a few weeks after my first line of code. In May and June 2026 I rebuilt it from scratch, and that is the one in the picture. [The 2024 one](#where-it-came-from) is at the bottom of this page, and both are in the commits.
 
 The whole site is three files and 33 KB: `index.html`, `style.css`, `script.js`. No framework, no build step, no dependencies. The only things it loads from elsewhere are three fonts from Google.
 
@@ -22,7 +22,7 @@ Neither of those is easy to see in the code. You find them by opening the page a
 
 Ronaldo's goal count and Messi's Ballon d'Or count are typed into the HTML by hand, and both men are still playing. A number like that is wrong again a few weeks later, and nothing on the page used to say so.
 
-Now it does. Each card prints "Last checked May 2026" under the number, which is when I last looked them up, and the facts list dates its sentence the same way. The number is old and the page says it is old. Changing it means editing four places in `index.html`, and `tests/test_page.py` fails when one of them has another number.
+Now it does. Each card prints "Last checked May 2026" under the number, which is when I last looked them up, and the facts list dates its sentence the same way. The number is old and the page says it is old. Ronaldo's stands in four places in `index.html`, and `tests/test_page.py` fails when one of them has another number.
 
 A date doesn't make a number right. It only says which day it has to be right for, and that is a day you can look up. A bare number claims to be right today.
 
@@ -34,7 +34,7 @@ A date doesn't make a number right. It only says which day it has to be right fo
 
 The decisions that mattered:
 
-- **The numbers live in the HTML.** The counter animates toward `data-count`, it never produces the value. If the script does not run, the right number is already on the screen.
+- **The numbers live in the HTML.** The counter animates toward `data-count`, it never produces the value. If the script does not run, the number is already on the screen.
 - **`IntersectionObserver`, not scroll maths.** The reveals, the counters and the nav highlight all come from observers, so nothing recalculates positions while you scroll. The back-to-top button is the one scroll listener, and it is passive.
 - **A missing element breaks nothing else.** One missing id used to throw and take the rest of the file down with it, including the footer year. Now the script goes on without it.
 - **The pitch markings and the ball are inline SVG**, drawn by hand in the markup. They stay sharp at any size and cost no extra request. The favicon is a third one, small enough to sit in the `<link>` tag.
@@ -77,7 +77,7 @@ Opening `index.html` directly works as well.
 
 ## What it does not do
 
-- The two player numbers are hand typed and dated May 2026, as above. They are out of date by now, on purpose, until I check them again.
+- The two player numbers are typed by hand and dated May 2026. By now they are probably too low, and they stay that way until I look them up again.
 - With JavaScript off the footer year falls back to 2026, the year of the rebuild.
 - The fonts come from Google. Where that is blocked, the page falls back to the system fonts and looks plainer.
 - It is dark only. No light theme and no switch, only the print styles.
