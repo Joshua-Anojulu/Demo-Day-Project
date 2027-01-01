@@ -14,9 +14,9 @@ The whole site is three files and 33 KB: `index.html`, `style.css`, `script.js`.
 
 **The page did not work without JavaScript.** This README used to say that everything renders with JavaScript turned off. I opened the page in a headless browser with JavaScript disabled, and that was not true: three of the four sections stayed invisible, because they start at `opacity: 0` and only the script ever made them visible. A `<noscript>` block in the head fixes it. One test fails if that block goes missing, and another opens the page with JavaScript off and checks the three sections are solid.
 
-**The nav lied about where you were.** The scroll-spy marked a section when it entered the band across the middle of the screen, and never took the mark off again. Scroll to the bottom, press the back-to-top button, and the page showed you the hero with "Facts" underlined. It now keeps track of what is in the band and clears the mark when nothing is.
+**The nav lied about where you were.** The scroll-spy marked a section when it entered the band across the middle of the screen, and never took the mark off again. Scroll to the bottom, press the back-to-top button, and the page showed you the hero with a section still underlined that was no longer on the screen. It now keeps track of what is in the band and clears the mark when nothing is.
 
-Neither of those shows up in the code. You find them by opening the page and using it, which is why `tests/test_browser.py` exists.
+Neither of those is easy to see in the code. You find them by opening the page and using it, which is why `tests/test_browser.py` exists.
 
 ## The numbers about players
 
@@ -24,7 +24,7 @@ Ronaldo's goal count and Messi's Ballon d'Or count are typed into the HTML by ha
 
 Now it does. Each card prints "Last checked May 2026" under the number, which is when I last looked them up, and the facts list dates its sentence the same way. The number is old and the page says it is old. Changing it means editing four places, and `tests/test_page.py` fails if the four ever disagree.
 
-A number that carries its date is never wrong. A bare one quietly becomes a lie.
+A date doesn't make a number right. It only says which day it has to be right for, and that is a day you can look up. A bare number claims to be right today.
 
 ## How it works
 
