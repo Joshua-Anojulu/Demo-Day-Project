@@ -242,6 +242,23 @@ class PageTest(unittest.TestCase):
         found = re.findall(r"(\d+)\u00d7\s+Ballon d'Or", self.page.root.text())
         self.assertEqual(found, [counter.attrs["data-count"]] * 3)
 
+    def test_the_other_facts_stand_here_a_second_time(self):
+        # A wrong year on a page looks just like a right one. So a slip has to be made twice.
+        (facts,) = self.page.with_class("fact-list")
+        for fact in (
+            "written down in England in 1863, by the new Football Association",
+            "The classic 32-panel ball is a truncated icosahedron",
+            "The 2026 World Cup ball had only 4 panels",
+            "had scored 973 goals in 1,320 professional games by May 2026",
+            "Brazil holds the most World Cup titles, with five tournament wins",
+        ):
+            self.assertIn(fact, facts.text())
+        (caption,) = self.page.with_class("ball-caption")
+        self.assertEqual(re.findall(r"(\d+) (\w+)", caption.text()), [("32", "panels"), ("12", "pentagons"), ("20", "hexagons")])
+        for ticker in self.page.with_class("ticker-list"):
+            for fact in ("Codified 1863", "5 World Cups for Brazil", "90 minutes", "32 panels, 1 classic ball"):
+                self.assertIn(fact, ticker.text())
+
     def test_every_line_of_the_ball_is_in_its_place(self):
         # The drawing against a ball that is computed here. The first one I drew
         # had pentagons around the middle pentagon, and that is another solid.
